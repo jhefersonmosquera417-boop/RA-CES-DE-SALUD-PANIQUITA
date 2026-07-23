@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Raíces de Salud — Medicina Tradicional de Paniquita</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-brand" onclick="mostrarVista('inicio')">
+      <span class="nav-icon">🌿</span>
+      <span class="nav-title">Raíces de Salud</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="mostrarVista('inicio')">Inicio</a></li>
+      <li><a href="#" onclick="mostrarVista('catalogo')">Catálogo</a></li>
+      <li><a href="#" onclick="mostrarVista('buscador')">Buscador</a></li>
+      <li><a href="#" onclick="mostrarVista('saberes')">🌌 Saberes Ancestrales</a></li>
+      <li><a href="#" onclick="mostrarVista('aviso')" class="nav-aviso"> 📣 Aviso Legal</a></li>
+    </ul>
+    <div class="nav-auth" id="nav-auth">
+    </div>
+  </nav>
+
+  <div id="modal-confirmacion" class="modal-confirm-overlay oculto">
+    <div class="modal-confirm-caja">
+      <h3 id="modal-confirm-titulo">¿Estás seguro?</h3>
+      <p id="modal-confirm-mensaje">Esta acción no se puede deshacer.</p>
+      <div class="modal-confirm-botones">
+        <button class="btn-ghost-verde" onclick="cerrarModalConfirm()">Cancelar</button>
+        <button class="btn-danger" id="modal-confirm-btn">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast oculto"></div>
+
+  <section id="vista-inicio" class="vista">
+
+    <div class="hero">
+      <div class="hero-bg-pattern"></div>
+      <div class="hero-illustration" aria-hidden="true">
+        <img src="img/paniquita.jpg" alt="Resguardo Indígena de Paniquita" class="hero-photo" />
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Resguardo Indígena de Paniquita · Cauca</p>
+        <h1 class="hero-title" id="hero-title-text">Bienvenido al <em>Portal Raíces de Salud</em></h1>
+        <p class="hero-sub" id="hero-sub-text">Conservando el conocimiento ancestral de la medicina tradicional del Resguardo Indígena de Paniquita.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="mostrarVista('catalogo')">🌱 Explorar Plantas</button>
+          <button class="btn-ghost" onclick="mostrarVista('saberes')">🌌 Saberes Ancestrales</button>
+          <button class="btn-ghost" onclick="mostrarVista('buscador')">Buscar Planta</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat"><span class="stat-num">+30</span><span class="stat-label">Plantas Documentadas</span></div>
+      <div class="stat"><span class="stat-num">🌱</span><span class="stat-label">Saber Ancestral Digital</span></div>
+      <div class="stat"><span class="stat-num">SPA</span><span class="stat-label">Búsqueda Dinámica</span></div>
+    </div>
+
+    <div class="home-catalog-preview">
+      <h2 class="section-title">Catálogo de Plantas Medicinales</h2>
+      <div id="home-cards" class="cards-grid"></div>
+      <button class="btn-primary" style="margin:2rem auto;display:block;" onclick="mostrarVista('catalogo')">Ver catálogo completo →</button>
+    </div>
+
+    <footer class="footer">
+      <p>🌿 <strong>Portal Raíces de Salud</strong> — Conocimiento con respeto a las culturas originarias</p>
+      <p class="footer-legal">📣 Esta plataforma es exclusivamente educativa. No reemplaza la consulta médica.</p>
+      <p>© 2026 — Preservación del patrimonio medicinal ancestral del Resguardo Indígena de Paniquita · Unicomfacauca · Popayán, Cauca</p>
+    </footer>
+  </section>
+
+ 
+  <section id="vista-catalogo" class="vista oculto">
+    <div class="vista-header">
+      <h2 class="vista-title">Catálogo de Plantas</h2>
+      <p class="vista-sub">Explora nuestra base de datos etnobotánica</p>
+    </div>
+
+    <div class="catalog-toolbar">
+      <input type="text" id="catalogo-search" class="search-input" placeholder="🔍 Buscar por nombre o categoría..." oninput="filtrarCatalogo()" />
+      <div class="filter-chips" id="filter-chips">
+        <button class="chip active" onclick="filtrarPorCategoria(this, 'Todas')">Todas</button>
+        <button class="chip" onclick="filtrarPorCategoria(this, 'Digestivo')">Digestivo</button>
+        <button class="chip" onclick="filtrarPorCategoria(this, 'Respiratorio')">Respiratorio</button>
+        <button class="chip" onclick="filtrarPorCategoria(this, 'Dermatológico')">Dermatológico</button>
+        <button class="chip" onclick="filtrarPorCategoria(this, 'Nervioso')">Nervioso</button>
+        <button class="chip" onclick="filtrarPorCategoria(this, 'Urinario')">Urinario</button>
+        <button class="chip" onclick="filtrarPorCategoria(this, 'Antiinflamatorio')">Antiinflamatorio</button>
+        <button class="chip" onclick="filtrarPorCategoria(this, 'Cicatrizante')">Cicatrizante</button>
+        <button class="chip" onclick="filtrarPorCategoria(this, 'Analgésico')">Analgésico</button>
+        <button class="chip" onclick="filtrarPorCategoria(this, 'Antiséptico')">Antiséptico</button>
+        <button class="chip" onclick="filtrarPorCategoria(this, 'Relajante')">Relajante</button>
+        <button class="chip" onclick="filtrarPorCategoria(this, 'Antiparasitario')">Antiparasitario</button>
+        <button class="chip" onclick="filtrarPorCategoria(this, 'Depurativo')">Depurativo</button>
+      </div>
+    </div>
+
+    <div id="catalogo-cards" class="cards-grid"></div>
+    <p id="catalogo-empty" class="empty-msg oculto">No se encontraron plantas con ese criterio.</p>
+
+    <footer class="footer">
+      <p>📣 Esta plataforma es exclusivamente educativa. No reemplaza la consulta médica.</p>
+    </footer>
+  </section>
+
+ 
+  <section id="vista-buscador" class="vista oculto">
+    <div class="vista-header">
+      <h2 class="vista-title">Buscador Dinámico</h2>
+      <p class="vista-sub">Encuentra plantas por nombre, categoría o beneficio</p>
+    </div>
+
+    <div class="search-hero">
+      <input type="text" id="buscador-input" class="search-input search-big" placeholder="Ej: menta, digestivo, cicatrizante, gastritis..." oninput="buscarPlanta()" onkeydown="if(event.key==='Enter'){ejecutarBusqueda(event);}" autofocus />
+      <button class="btn-primary btn-buscar" onclick="ejecutarBusqueda()">🔍 Buscar</button>
+    </div>
+
+    <div id="buscador-results" class="cards-grid"></div>
+    <p id="buscador-empty" class="empty-msg oculto">No se encontraron resultados.</p>
+    <p id="buscador-hint" class="hint-msg">Escribe al menos 2 caracteres para buscar…</p>
+  </section>
+
+  
+  <section id="vista-saberes" class="vista oculto">
+    <div class="vista-header vista-header-saberes">
+      <h2 class="vista-title">Saberes Ancestrales de Paniquita</h2>
+      <p class="vista-sub">Medicina espiritual y conocimiento transmitido por los mayores del Resguardo Indígena de Paniquita</p>
+    </div>
+
+    <div id="saberes-cards" class="cards-grid saberes-grid"></div>
+
+    <footer class="footer">
+      <p>📣 Esta sección tiene fines exclusivamente educativos y culturales, con pleno respeto a los saberes de las comunidades originarias.</p>
+    </footer>
+  </section>
+
+  
+  <div id="modal-overlay" class="modal-overlay oculto" onclick="cerrarModal(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="cerrarDetalle()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+    
+  <section id="vista-registro" class="vista oculto">
+    <div class="auth-card">
+      <div class="auth-deco">🌿</div>
+      <h2>Crear Cuenta</h2>
+      <p class="auth-sub">Únete para guardar tu Herbolario personal</p>
+      <form id="form-registro" onsubmit="manejarRegistro(event)">
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" id="reg-nombre" placeholder="Tu nombre" required />
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" id="reg-email" placeholder="correo@ejemplo.com" required />
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres" minlength="6" required />
+        </div>
+        <div class="form-group">
+          <label>Confirmar contraseña</label>
+          <input type="password" id="reg-pass-confirm" placeholder="Repite tu contraseña" minlength="6" required />
+        </div>
+        <div id="msg-registro" class="msg-inline oculto"></div>
+        <button type="submit" class="btn-primary btn-full">Registrarse</button>
+      </form>
+      <p class="auth-switch">¿Ya tienes cuenta? <a href="#" onclick="mostrarVista('login')">Inicia sesión</a></p>
+    </div>
+  </section>
+
+ 
+ 
+  <section id="vista-login" class="vista oculto">
+    <div class="auth-card">
+      <div class="auth-deco">🔑</div>
+      <h2>Iniciar Sesión</h2>
+      <p class="auth-sub">Accede a tu Herbolario personal</p>
+      <form id="form-login" onsubmit="manejarLogin(event)">
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" id="login-email" placeholder="correo@ejemplo.com" required />
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" id="login-pass" placeholder="Tu contraseña" required />
+        </div>
+        <div id="msg-login" class="msg-inline oculto"></div>
+        <button type="submit" class="btn-primary btn-full">Ingresar</button>
+      </form>
+      <p class="auth-switch">¿No tienes cuenta? <a href="#" onclick="mostrarVista('registro')">Regístrate</a></p>
+    </div>
+  </section>
+
+  
+  <section id="vista-perfil" class="vista oculto">
+    <div class="vista-header">
+      <h2 class="vista-title">Mi Perfil</h2>
+    </div>
+
+    <div class="perfil-layout">
+      <!-- Datos del usuario — todo el contenido lo genera renderPerfil() en app.js -->
+      <div class="perfil-card">
+        <div id="perfil-info"></div>
+      </div>
+
+      <!-- Herbolario personal -->
+      <div class="herbolario-card">
+        <h3 class="perfil-section-title">🌿 Mi Herbolario</h3>
+        <p class="auth-sub">Plantas que has guardado</p>
+        <div id="herbolario-lista" class="cards-grid cards-grid-small"></div>
+        <p id="herbolario-empty" class="empty-msg oculto">Aún no tienes plantas guardadas. ¡Explora el catálogo!</p>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="vista-aviso" class="vista oculto">
+    <div class="vista-header">
+      <h2 class="vista-title"> 📣 Aviso Legal</h2>
+      <p class="vista-sub">Información importante sobre el uso de esta plataforma</p>
+    </div>
+
+    <div class="aviso-contenedor">
+
+      <div class="aviso-alerta">
+        <span class="aviso-alerta-icono">⚠️</span>
+        <div>
+          <strong>Esta plataforma es exclusivamente educativa e informativa.</strong>
+          <p>La información aquí contenida no reemplaza, bajo ninguna circunstancia, la consulta con un profesional de la salud certificado.</p>
+        </div>
+      </div>
+
+      <div class="aviso-card">
+        <h3>📋 Propósito de la Plataforma</h3>
+        <p>Portal Raíces de Salud es un proyecto académico desarrollado en la Corporación Universitaria Comfacauca (Unicomfacauca), Popayán – Cauca, 2026. Su objetivo es la <strong>preservación y difusión del conocimiento etnobotánico y de medicina tradicional</strong> del Resguardo Indígena de Paniquita y de los pueblos indígenas del departamento del Cauca, Colombia.</p>
+        <p>El contenido es recopilado con fines culturales, educativos y de investigación, con pleno respeto a los saberes ancestrales de las comunidades originarias.</p>
+      </div>
+
+      <div class="aviso-card">
+        <h3>🏥 Limitación Médica</h3>
+        <ul class="aviso-lista">
+          <li>La información sobre plantas medicinales <strong>no constituye consejo médico</strong> ni reemplaza el diagnóstico de un profesional.</li>
+          <li>Antes de consumir cualquier planta medicinal, <strong>consulta a tu médico</strong>, especialmente si estás embarazada, en periodo de lactancia, tienes enfermedades crónicas o tomas medicamentos.</li>
+          <li>Las contraindicaciones listadas son orientativas; cada persona puede reaccionar de manera diferente.</li>
+          <li>En caso de emergencia médica, acude de inmediato a un centro de salud.</li>
+        </ul>
+      </div>
+
+      <div class="aviso-card">
+        <h3>🌿 Respeto Cultural</h3>
+        <p>El conocimiento aquí documentado pertenece al patrimonio inmaterial de los pueblos indígenas del Cauca. Esta plataforma busca <strong>valorizar y visibilizar</strong> dicho saber, no apropiarse de él. Se reconoce la autoría colectiva de las comunidades originarias como guardianas de este conocimiento.</p>
+      </div>
+
+      <div class="aviso-card">
+        <h3>🔒 Datos Personales</h3>
+        <p>Los datos de registro (nombre, correo y contraseña) se almacenan <strong>únicamente en el navegador del usuario</strong> mediante <code>localStorage</code>. No se transmiten a ningún servidor externo. Esta aplicación no recopila ni procesa datos personales de forma remota.</p>
+      </div>
+
+      <div class="aviso-card aviso-card-autores">
+        <h3>👥 Autores del Proyecto</h3>
+        <div class="autores-grid">
+          <div class="autor-item">👨‍💻 Jherferson Shneider Sanchez</div>
+          <div class="autor-item">👨‍💻 Duver Alexander Ecue Mera</div>
+          <div class="autor-item">👨‍💻 Juan Carlos Quinayas Ijaji</div>
+          <div class="autor-item">👨‍💻 Samuel Fernandez</div>
+        </div>
+        <p class="aviso-docente">Docente: Ing. Jhoan Sebastian Hurtado Campo</p>
+        <p class="aviso-inst">Corporación Universitaria Comfacauca · Asignatura: Aplicaciones Web · 2026</p>
+      </div>
+
+    </div>
+
+    <footer class="footer">
+      <p>📣Esta plataforma es exclusivamente educativa. No reemplaza la consulta médica.</p>
+      <p>© 2026 — Portal Raíces de Salud · Resguardo Indígena de Paniquita · Unicomfacauca · Popayán, Cauca</p>
+    </footer>
+  </section>
+    <!-- ═══════ MODAL DISCLAIMER (aparece al registrar/login) ═══════ -->
+    <div id="modal-disclaimer" class="disclaimer-overlay oculto">
+      <div class="disclaimer-caja">
+        <div class="disclaimer-icono">🌿</div>
+        <h3>Aviso Importante</h3>
+        <p>
+          <strong>Portal Raíces de Salud</strong> es una plataforma 
+          <strong>exclusivamente educativa</strong> desarrollada como 
+          proyecto académico en Unicomfacauca, Popayán – Cauca, 2026,
+          dedicada a la medicina tradicional del Resguardo Indígena de Paniquita.
+        </p>
+        <p>
+          La información sobre plantas medicinales aquí presentada 
+          <strong>no constituye asesoría médica</strong> ni reemplaza 
+          la consulta con un profesional de la salud certificado. 
+          Consulta siempre a tu médico antes de usar cualquier 
+          remedio natural.
+        </p>
+        <p class="disclaimer-firma">
+          📣 Este aviso cumple con fines informativos y académicos.
+        </p>
+        <button class="btn-primary btn-full" onclick="aceptarDisclaimer()">
+          ✅ Entiendo y acepto — Ingresar
+        </button>
+      </div>
+    </div>
+  <script src="js/data.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
